@@ -47,6 +47,6 @@ jhu_3d <- ff |>
   nest() |>
   as_ggseg3d_atlas()
 
-ggseg3d(atlas = jhu_3d, glassbrain = .6, glassbrain_hemisphere = "left")
+ggseg3d(atlas = jhu_3d, glassbrain = 0.6, glassbrain_hemisphere = "left")
 
 usethis::use_data(jhu_3d, overwrite = TRUE, internal = FALSE, compress = "xz")
