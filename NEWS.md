@@ -1,3 +1,13 @@
+# ggsegJHU 4.0.0
+
+* `jhu_tracts` and `jhu_wm` are rebuilt with the current ggseg.extra pipeline
+  as S7 `ggseg_atlas` objects; `region` follows the label/region/display
+  contract and `display` keeps the source spelling. The `jhu_wm` 3D meshes,
+  which were mirrored left/right when shipped, now place each hemisphere on
+  its correct side (the 2D views were already right). The build script reads
+  the atlas through the ggseg.formats accessors. Requires
+  ggseg.formats >= 0.0.4.9073.
+
 # ggsegJHU 3.0.0
 
 ## Breaking changes
