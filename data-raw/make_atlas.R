@@ -26,6 +26,7 @@
 suppressPackageStartupMessages({
   library(dplyr)
   library(readr)
+  # nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
   library(ggseg.extra)
   library(ggseg.formats)
 })
@@ -163,6 +164,7 @@ build_jhu_atlas <- function(input_volume, atlas_name, meta_path) {
   # would binarise the JHU label volume to a "brain mask" that is
   # white-matter-only and produce a distorted 12-DOF fit against
   # cvs's whole-brain mask, misaligning the regions.
+  # nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
   prep <- project_volume_anatomical(
     input_volume = input_volume,
     lut = lut_df,
@@ -218,8 +220,10 @@ build_jhu_atlas <- function(input_volume, atlas_name, meta_path) {
     ribbon$context <- "cortex"
     atlas_lut <- rbind(atlas_lut, ribbon[, names(atlas_lut), drop = FALSE])
   }
+  # nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
   write_lut(atlas_lut, shifted_lut_path)
 
+  # nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
   raw <- create_subcortical_from_volume(
     input_volume = prep$volume,
     input_lut = shifted_lut_path,

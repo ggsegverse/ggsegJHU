@@ -27,6 +27,7 @@
 # Run with: Rscript data-raw/create-tract-atlas.R
 
 library(dplyr)
+# nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
 library(ggseg.extra)
 library(ggseg.formats)
 
