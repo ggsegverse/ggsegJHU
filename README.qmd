@@ -50,6 +50,7 @@ remotes::install_github("ggsegverse/ggsegJHU")
 ```{r}
 #| label: jhu-tracts
 library(ggsegJHU)
+library(ggseg.formats)
 
 plot(jhu_tracts())
 ```
