@@ -50,22 +50,22 @@ jhu_tracts()
 #> Type: tract
 #> Regions: 11
 #> Hemispheres: left, right, midline
-#> Views: coronal, inferior_axial, mid_axial, sagittal, superior_axial
+#> Views: superior_axial, mid_axial, inferior_axial, coronal, sagittal
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (centerlines)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>       hemi  region   label
-#> 1     left     atr  lh_atr
-#> 2    right     atr  rh_atr
-#> 3     left     cst  lh_cst
-#> 4    right     cst  rh_cst
-#> 5     left     ccg  lh_ccg
-#> 6    right     ccg  rh_ccg
-#> 7     left    chip lh_chip
-#> 8    right    chip rh_chip
-#> 9  midline forcmaj forcmaj
-#> 10 midline forcmin forcmin
+#>       hemi  region   label display
+#> 1     left     atr  lh_atr     atr
+#> 2    right     atr  rh_atr     atr
+#> 3     left     cst  lh_cst     cst
+#> 4    right     cst  rh_cst     cst
+#> 5     left     ccg  lh_ccg     ccg
+#> 6    right     ccg  rh_ccg     ccg
+#> 7     left    chip lh_chip    chip
+#> 8    right    chip rh_chip    chip
+#> 9  midline forcmaj forcmaj forcmaj
+#> 10 midline forcmin forcmin forcmin
 #> ... with 10 more rows
 plot(jhu_tracts())
 ```

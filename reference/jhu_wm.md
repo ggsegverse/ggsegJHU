@@ -43,23 +43,23 @@ jhu_wm()
 #> Type: subcortical
 #> Regions: 27
 #> Hemispheres: midline, right, left
-#> Views: axial_inferior, axial_middle, axial_superior, coronal_anterior,
-#> coronal_middle, coronal_posterior, sagittal_left, sagittal_mid, sagittal_right
+#> Views: axial_inferior, axial_middle, axial_superior, coronal_posterior,
+#> sagittal_left, sagittal_right
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>       hemi                      region    label      group
-#> 1  midline  middle cerebellar peduncle      mcp  brainstem
-#> 2  midline      pontine crossing tract      pct  brainstem
-#> 3  midline     genu of corpus callosum      gcc commissure
-#> 4  midline     body of corpus callosum      bcc commissure
-#> 5  midline splenium of corpus callosum      scc commissure
-#> 6  midline    fornix (column and body)   fornix     limbic
-#> 7    right         corticospinal tract   rh_cst projection
-#> 8     left         corticospinal tract   lh_cst projection
-#> 9    right            medial lemniscus rh_mlemn  brainstem
-#> 10    left            medial lemniscus lh_mlemn  brainstem
+#>       hemi                      region    label display      group
+#> 1  midline  middle cerebellar peduncle      mcp     mcp  brainstem
+#> 2  midline      pontine crossing tract      pct     pct  brainstem
+#> 3  midline     genu of corpus callosum      gcc     gcc commissure
+#> 4  midline     body of corpus callosum      bcc     bcc commissure
+#> 5  midline splenium of corpus callosum      scc     scc commissure
+#> 6  midline    fornix (column and body)   fornix  fornix     limbic
+#> 7    right         corticospinal tract   rh_cst     cst projection
+#> 8     left         corticospinal tract   lh_cst     cst projection
+#> 9    right            medial lemniscus rh_mlemn   mlemn  brainstem
+#> 10    left            medial lemniscus lh_mlemn   mlemn  brainstem
 #> ... with 38 more rows
 plot(jhu_wm())
 ```
