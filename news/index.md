@@ -23,11 +23,13 @@
   carries the 48-region ICBM-DTI-81 parcellation, so `jhu()` only ever
   offered a coarser view of data both accessors already provide.
 - [`jhu_tracts()`](https://ggsegverse.github.io/ggsegJHU/reference/jhu_tracts.md)
-  is now a **tract** atlas (`atlas_type()` returns `"tract"`, and the
-  object is a `tract_atlas`) rather than a subcortical one. Each tract
-  carries a principal-curve centerline, drawn as a 3D tube for
-  `ggseg3d()` and as a 2D projection over an anatomical silhouette. Code
-  that dispatched on `subcortical_atlas` will no longer match it.
+  is now a **tract** atlas
+  ([`atlas_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.html)
+  returns `"tract"`, and the object is a `tract_atlas`) rather than a
+  subcortical one. Each tract carries a principal-curve centerline,
+  drawn as a 3D tube for `ggseg3d()` and as a 2D projection over an
+  anatomical silhouette. Code that dispatched on `subcortical_atlas`
+  will no longer match it.
 - **The uncinate fasciculus and the temporal part of the superior
   longitudinal fasciculus were swapped in previous releases.** FSL
   orders the uncinate (volume indices 17, 18) before the temporal SLF
@@ -91,8 +93,9 @@ repaired:
   colours.
 - The FreeSurfer anatomy the labels are projected into is now correctly
   kept as grey context rather than promoted into the atlas. It had been
-  leaking into `core` and the palette, so `atlas_regions()` reported
-  cortical parcels as though they were JHU white-matter labels.
+  leaking into `core` and the palette, so
+  [`atlas_regions()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_regions.html)
+  reported cortical parcels as though they were JHU white-matter labels.
 - The sagittal views read properly. A sagittal cut runs along the
   cortical ribbon rather than across it, so the thin slabs used for
   axial and coronal caught the ribbon only where it happened to sit
