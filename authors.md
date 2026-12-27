@@ -15,12 +15,12 @@ Source:
 
 Mowinckel A, Vidal-Piñeiro D (2026). *ggsegJHU: JHU White Matter Atlases
 for the 'ggseg' Ecosystem*. R package version 4.0.0,
-<https://github.com/ggsegverse/ggsegJHU>.
+<https://ggsegverse.github.io/ggsegJHU/>.
 
     @Manual{,
       title = {ggsegJHU: JHU White Matter Atlases for the 'ggseg' Ecosystem},
       author = {Athanasia Mo Mowinckel and Didac Vidal-Piñeiro},
       year = {2026},
       note = {R package version 4.0.0},
-      url = {https://github.com/ggsegverse/ggsegJHU},
+      url = {https://ggsegverse.github.io/ggsegJHU/},
     }
