@@ -35,6 +35,7 @@ remotes::install_github("ggsegverse/ggsegJHU")
 
 ``` r
 library(ggsegJHU)
+library(ggseg.formats)
 
 plot(jhu_tracts())
 ```
