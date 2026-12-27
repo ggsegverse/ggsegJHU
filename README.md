@@ -2,7 +2,7 @@
 
 <!-- README.md is generated from README.qmd. Please edit that file -->
 
-# ggsegJHU
+# ggsegJHU <img src="man/figures/logo.png" align="right" height="138.5" />
 
 <!-- badges: start -->
 
