@@ -1,3 +1,7 @@
+# ggsegJHU 4.0.1
+
+- The package describes itself as part of the ggsegverse
+
 # ggsegJHU 4.0.0
 
 * `jhu_tracts` and `jhu_wm` are rebuilt with the current ggseg.extra pipeline
