@@ -34,7 +34,7 @@ Remotes:
     ggsegverse/ggseg,
     ggsegverse/ggseg.formats,
     ggsegverse/ggseg3d
-URL: https://github.com/ggsegverse/ggsegJHU
+URL: https://ggsegverse.github.io/ggsegJHU/, https://github.com/ggsegverse/ggsegJHU
 BugReports: https://github.com/ggsegverse/ggsegJHU/issues
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
