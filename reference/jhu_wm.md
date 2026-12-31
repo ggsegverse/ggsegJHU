@@ -50,16 +50,16 @@ jhu_wm()
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
 #>       hemi                      region    label display      group
-#> 1  midline  middle cerebellar peduncle      mcp     mcp  brainstem
-#> 2  midline      pontine crossing tract      pct     pct  brainstem
-#> 3  midline     genu of corpus callosum      gcc     gcc commissure
-#> 4  midline     body of corpus callosum      bcc     bcc commissure
-#> 5  midline splenium of corpus callosum      scc     scc commissure
-#> 6  midline    fornix (column and body)   fornix  fornix     limbic
-#> 7    right         corticospinal tract   rh_cst     cst projection
-#> 8     left         corticospinal tract   lh_cst     cst projection
-#> 9    right            medial lemniscus rh_mlemn   mlemn  brainstem
-#> 10    left            medial lemniscus lh_mlemn   mlemn  brainstem
+#> 1  midline  middle cerebellar peduncle      mcp     Mcp  brainstem
+#> 2  midline      pontine crossing tract      pct     Pct  brainstem
+#> 3  midline     genu of corpus callosum      gcc     Gcc commissure
+#> 4  midline     body of corpus callosum      bcc     Bcc commissure
+#> 5  midline splenium of corpus callosum      scc     Scc commissure
+#> 6  midline      fornix column and body   fornix  Fornix     limbic
+#> 7    right         corticospinal tract   rh_cst     Cst projection
+#> 8     left         corticospinal tract   lh_cst     Cst projection
+#> 9    right            medial lemniscus rh_mlemn   Mlemn  brainstem
+#> 10    left            medial lemniscus lh_mlemn   Mlemn  brainstem
 #> ... with 38 more rows
 plot(jhu_wm())
 ```

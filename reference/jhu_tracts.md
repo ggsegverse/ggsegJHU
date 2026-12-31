@@ -56,16 +56,16 @@ jhu_tracts()
 #> ✔ ggseg3d (centerlines)
 #> ────────────────────────────────────────────────────────────────────────────────
 #>       hemi  region   label display
-#> 1     left     atr  lh_atr     atr
-#> 2    right     atr  rh_atr     atr
-#> 3     left     cst  lh_cst     cst
-#> 4    right     cst  rh_cst     cst
-#> 5     left     ccg  lh_ccg     ccg
-#> 6    right     ccg  rh_ccg     ccg
-#> 7     left    chip lh_chip    chip
-#> 8    right    chip rh_chip    chip
-#> 9  midline forcmaj forcmaj forcmaj
-#> 10 midline forcmin forcmin forcmin
+#> 1     left     atr  lh_atr     Atr
+#> 2    right     atr  rh_atr     Atr
+#> 3     left     cst  lh_cst     Cst
+#> 4    right     cst  rh_cst     Cst
+#> 5     left     ccg  lh_ccg     Ccg
+#> 6    right     ccg  rh_ccg     Ccg
+#> 7     left    chip lh_chip    Chip
+#> 8    right    chip rh_chip    Chip
+#> 9  midline forcmaj forcmaj Forcmaj
+#> 10 midline forcmin forcmin Forcmin
 #> ... with 10 more rows
 plot(jhu_tracts())
 ```
