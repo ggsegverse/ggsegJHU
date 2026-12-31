@@ -1,6 +1,6 @@
 Package: ggsegJHU
-Title: JHU White Matter Atlases for the 'ggsegverse' Ecosystem
-Version: 4.0.1
+Title: JHU White Matter Atlases for the 'ggseg' Ecosystem
+Version: 4.0.2
 Authors@R: c(person("Athanasia Mo", "Mowinckel",
                     email = "a.m.mowinckel@psykologi.uio.no",
                     role = c("aut", "cre"),
@@ -9,7 +9,7 @@ Authors@R: c(person("Athanasia Mo", "Mowinckel",
                     email = "d.v.pineiro@psykologi.uio.no",
                     role = c("aut"),
                     comment = c(ORCID = "0000-0001-9997-9156")))
-Description: JHU and ICBM white matter atlases for the 'ggsegverse' ecosystem.
+Description: JHU and ICBM white matter atlases for the 'ggseg' ecosystem.
     Includes the JHU probabilistic tract atlas (Hua et al. 2008), built from
     its probabilistic maps as a tract atlas with a centerline per tract, and
     the ICBM-DTI-81 white matter labels (Mori et al. 2005). Both are
