@@ -214,7 +214,7 @@ jhu_tracts <- jhu_tracts |>
     scope = "piece",
     exclude = ggseg.formats::context()
   ) |>
-  atlas_simplify(keep = 0.4, labels = ggseg.formats::context()) |>
+  atlas_simplify(keep = 0.4, pattern = ggseg.formats::context()) |>
   atlas_simplify(keep = 0.2, exclude = ggseg.formats::context()) |>
   atlas_smooth(
     smoothness = 0.8,
@@ -224,7 +224,7 @@ jhu_tracts <- jhu_tracts |>
   atlas_smooth(
     smoothness = 0.6,
     method = "ksmooth",
-    labels = ggseg.formats::context()
+    pattern = ggseg.formats::context()
   )
 
 # ── Choose which tracts each view draws ────────────────────────
