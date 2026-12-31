@@ -77,7 +77,7 @@ jhu_seg <- create_subcortical_from_volume(
 jhu_seg <- jhu_seg |>
   atlas_region_contextual("unknown|Background", "label")
 
-cli::cli_alert_success("jhu_seg: {nrow(jhu_seg$core)} regions")
+cli::cli_alert_success("jhu_seg: {nrow(atlas_core(jhu_seg))} regions")
 print(jhu_seg)
 
 # ── Update palettes (merge with existing tracts palette) ──────────
@@ -91,8 +91,8 @@ if (file.exists(sysdata_path)) {
 brain_pals <- c(
   existing_pals,
   stats::setNames(
-    list(jhu_seg$palette),
-    jhu_seg$atlas
+    list(atlas_palette(jhu_seg)),
+    atlas_name(jhu_seg)
   )
 )
 save(brain_pals, file = sysdata_path, compress = "xz")
