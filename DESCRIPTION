@@ -1,6 +1,6 @@
 Package: ggsegJHU
 Title: JHU White Matter Atlases for the 'ggseg' Ecosystem
-Version: 4.0.1
+Version: 4.0.2
 Authors@R: c(person("Athanasia Mo", "Mowinckel",
                     email = "a.m.mowinckel@psykologi.uio.no",
                     role = c("aut", "cre"),
