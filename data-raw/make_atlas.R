@@ -26,6 +26,7 @@
 suppressPackageStartupMessages({
   library(dplyr)
   library(readr)
+  # nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
   library(ggseg.extra)
   library(ggseg.formats)
 })
@@ -36,12 +37,11 @@ Sys.setenv(SUBJECTS_DIR = file.path(fs_home, "subjects"))
 target_subject <- "cvs_avg35_inMNI152"
 id_offset <- 200L
 
-# Higher snapshot resolution + more contour smoothing reduces the
-# voxel-grid stair-stepping in the 2D outlines. The default 800x800
-# raster gives ~3 pixels per voxel which is right at the aliasing
-# limit; 1600 halves the stair amplitude.
+# Higher snapshot resolution reduces the voxel-grid stair-stepping in the
+# 2D outlines. The default 800x800 raster gives ~3 pixels per voxel which is
+# right at the aliasing limit; 1600 halves the stair amplitude. Contour
+# smoothing is now a post-creation step (atlas_smooth(), below).
 options(ggseg.extra.snapshot_dim = 1600)
-options(ggseg.extra.smoothness = 12)
 
 # FSL ships no colour lookup table for these atlases, so the palette is ours
 # to choose. Colour is assigned per structure, with left and right sharing a
@@ -94,21 +94,15 @@ enrich_core <- function(atlas, meta_path) {
     # nolint next: object_usage_linter. dplyr NSE column reference.
     select(label = label_full, region, group, hemi_meta = hemi)
 
-  core_enriched <- atlas$core |>
+  core_enriched <- ggseg.formats::atlas_core(atlas) |>
     select(-any_of("region")) |>
     left_join(meta, by = "label") |>
     # nolint next: object_usage_linter. dplyr NSE column reference.
     mutate(hemi = coalesce(hemi_meta, hemi)) |>
     # nolint next: object_usage_linter. dplyr NSE column reference.
-    select(hemi, region, label, group)
+    select(hemi, region, label, display, group)
 
-  ggseg_atlas(
-    atlas = atlas$atlas,
-    type = atlas$type,
-    palette = atlas$palette,
-    core = core_enriched,
-    data = atlas$data
-  )
+  ggseg.formats::set_atlas_core(atlas, core_enriched)
 }
 
 # Nine views chosen to cover all 20 jhu_tracts regions and all 48
@@ -170,10 +164,11 @@ build_jhu_atlas <- function(input_volume, atlas_name, meta_path) {
   # would binarise the JHU label volume to a "brain mask" that is
   # white-matter-only and produce a distorted 12-DOF fit against
   # cvs's whole-brain mask, misaligning the regions.
+  # nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
   prep <- project_volume_anatomical(
     input_volume = input_volume,
     lut = lut_df,
-    registration = NULL,
+    registration = "header",
     target_subject = target_subject,
     id_offset = id_offset,
     # These are white-matter labels. The default guard protects cortex *and*
@@ -209,25 +204,31 @@ build_jhu_atlas <- function(input_volume, atlas_name, meta_path) {
   stopifnot(
     "shifted LUT must cover every atlas label" = nrow(atlas_lut) == nrow(meta)
   )
+  # The pipeline draws only what this table declares, so the backdrop has to
+  # be declared too. The aparc ribbon, the cerebellar cortex and the
+  # brainstem are one `cortex` silhouette; white matter and the ventricles
+  # stay undeclared, which is what leaves the ribbon hollow rather than
+  # filling it into a solid mass.
+  atlas_lut$context <- NA_character_
+  anatomy <- prep$lut[!prep$lut$idx %in% atlas_ids, , drop = FALSE]
+  ribbon <- anatomy[
+    anatomy$idx %in% c(1000:2999, 8L, 47L, 16L),
+    ,
+    drop = FALSE
+  ]
+  if (nrow(ribbon) > 0) {
+    ribbon$context <- "cortex"
+    atlas_lut <- rbind(atlas_lut, ribbon[, names(atlas_lut), drop = FALSE])
+  }
+  # nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
   write_lut(atlas_lut, shifted_lut_path)
 
-  # The volume the pipeline reads holds the aparc+aseg anatomy the atlas was
-  # projected into as well as the atlas's own labels, and structures are
-  # enumerated from the volume rather than the LUT. Name the atlas's own labels
-  # as the focus so everything else stays grey anatomical context instead of
-  # being promoted to an atlas region.
-  focus <- paste0(
-    "^(",
-    paste(atlas_lut$label, collapse = "|"),
-    ")$"
-  )
-
+  # nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
   raw <- create_subcortical_from_volume(
     input_volume = prep$volume,
     input_lut = shifted_lut_path,
     atlas_name = atlas_name,
-    slabs = jhu_views,
-    context = list(focus = focus, match_on = "label"),
+    views = jhu_views,
     output_dir = "data-raw",
     skip_existing = TRUE,
     cleanup = FALSE,
@@ -281,22 +282,57 @@ jhu_wm <- jhu_wm |>
   atlas_view_remove_small(
     min_area = 20,
     scope = "piece",
-    exclude = "^cortex"
+    exclude = context()
   ) |>
+  atlas_simplify(keep = 0.4, pattern = context()) |>
+  atlas_simplify(keep = 0.2, exclude = context()) |>
   atlas_smooth(
-    keep = 1,
     smoothness = 0.8,
     method = "close",
-    exclude = "^cortex"
+    exclude = context()
   ) |>
   atlas_smooth(
-    keep = 1,
     smoothness = 0.6,
     method = "ksmooth",
-    labels = "^cortex"
+    pattern = context()
   ) |>
-  atlas_smooth(keep = 0.4, labels = "^cortex") |>
-  atlas_smooth(keep = 0.2, exclude = "^cortex")
+  # Six slabs of the nine: the smallest set that draws all 48 regions, keeps
+  # at least one plane of each, and leaves out `sagittal_mid`.
+  #
+  # Both lateral sagittals are forced by the uncinate fasciculus. `lh_uncf` is
+  # drawn in `sagittal_left` and nowhere else, `rh_uncf` in `sagittal_right`
+  # and nowhere else, so dropping either loses a region outright.
+  #
+  # `sagittal_mid` is left out on the backdrop rather than on coverage: it is
+  # the sole source for nothing, and its silhouette is a third of every other
+  # slab's -- 297 vertices over 2928 square units, where the other eight run
+  # 721-1059 vertices over 3501-8631. A cut at the midline lands in the
+  # interhemispheric fissure, so there is barely any cortex in plane and the
+  # outline comes out moth-eaten. Dropping it costs one extra view, because
+  # `lh_mlemn`, `rh_mlemn` and `pct` are then left to `axial_inferior`.
+  #
+  # `coronal_posterior` closes the cover more cheaply than the alternatives:
+  # 13 regions against 20 for `coronal_anterior` and 24 for `coronal_middle`.
+  atlas_view_keep(c(
+    "axial_inferior",
+    "axial_middle",
+    "axial_superior",
+    "coronal_posterior",
+    "sagittal_left",
+    "sagittal_right"
+  ))
+
+# The slab list above is a measurement, and a measurement goes stale when the
+# geometry under it changes. A region that stops being drawn anywhere is the
+# failure this is meant to catch, and it is silent otherwise.
+undrawn <- ggseg.formats::atlas_undrawn(jhu_wm)
+if (length(undrawn)) {
+  cli::cli_abort(c(
+    "The kept slabs no longer draw every region of {.val jhu_wm}.",
+    "x" = "Undrawn: {.val {undrawn}}",
+    "i" = "Widen {.fn atlas_view_keep} or re-measure the nine candidates."
+  ))
+}
 
 .jhu_tracts <- jhu_tracts
 .jhu_wm <- jhu_wm

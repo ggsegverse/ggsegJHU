@@ -1,6 +1,6 @@
 Package: ggsegJHU
 Title: JHU White Matter Atlases for the 'ggseg' Ecosystem
-Version: 3.0.0
+Version: 4.0.2
 Authors@R: c(person("Athanasia Mo", "Mowinckel",
                     email = "a.m.mowinckel@psykologi.uio.no",
                     role = c("aut", "cre"),
@@ -21,10 +21,10 @@ Encoding: UTF-8
 Depends:
     R (>= 3.5)
 Imports:
-    ggseg.formats (>= 0.0.4.9004)
+    ggseg.formats (>= 0.0.4.9073)
 Suggests:
-    ggseg,
-    ggseg3d,
+    ggseg (>= 2.2.1.9042),
+    ggseg3d (>= 2.1.2.9038),
     ggplot2,
     knitr,
     rmarkdown,
@@ -32,8 +32,9 @@ Suggests:
     vdiffr
 Remotes:
     ggsegverse/ggseg,
-    ggsegverse/ggseg.formats
-URL: https://github.com/ggsegverse/ggsegJHU
+    ggsegverse/ggseg.formats,
+    ggsegverse/ggseg3d
+URL: https://ggsegverse.github.io/ggsegJHU/, https://github.com/ggsegverse/ggsegJHU
 BugReports: https://github.com/ggsegverse/ggsegJHU/issues
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
@@ -43,5 +44,5 @@ Config/Needs/lint:
     dplyr,
     tidyverse,
     RNifti,
-    ggseg,
+    ggseg (>= 2.2.1.9042),
     ggsegverse/ggseg.extra

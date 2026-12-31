@@ -27,6 +27,7 @@
 # Run with: Rscript data-raw/create-tract-atlas.R
 
 library(dplyr)
+# nolint next: object_usage_linter. ggseg.extra is a data-raw-only dependency.
 library(ggseg.extra)
 library(ggseg.formats)
 
@@ -211,22 +212,20 @@ jhu_tracts <- jhu_tracts |>
   atlas_view_remove_small(
     min_area = 20,
     scope = "piece",
-    exclude = "^cortex"
+    exclude = ggseg.formats::context()
   ) |>
+  atlas_simplify(keep = 0.4, pattern = ggseg.formats::context()) |>
+  atlas_simplify(keep = 0.2, exclude = ggseg.formats::context()) |>
   atlas_smooth(
-    keep = 1,
     smoothness = 0.8,
     method = "close",
-    exclude = "^cortex"
+    exclude = ggseg.formats::context()
   ) |>
   atlas_smooth(
-    keep = 1,
     smoothness = 0.6,
     method = "ksmooth",
-    labels = "^cortex"
-  ) |>
-  atlas_smooth(keep = 0.4, labels = "^cortex") |>
-  atlas_smooth(keep = 0.2, exclude = "^cortex")
+    pattern = ggseg.formats::context()
+  )
 
 # ── Choose which tracts each view draws ────────────────────────
 # A slab catches a passing tract in cross-section as readily as along its

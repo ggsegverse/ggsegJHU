@@ -17,7 +17,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# ggsegJHU
+# ggsegJHU <img src="man/figures/logo.png" align="right" height="138.5" />
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/ggsegverse/ggsegJHU/workflows/R-CMD-check/badge.svg)](https://github.com/ggsegverse/ggsegJHU/actions)
@@ -50,6 +50,7 @@ remotes::install_github("ggsegverse/ggsegJHU")
 ```{r}
 #| label: jhu-tracts
 library(ggsegJHU)
+library(ggseg.formats)
 
 plot(jhu_tracts())
 ```
