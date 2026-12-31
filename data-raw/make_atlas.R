@@ -228,7 +228,7 @@ build_jhu_atlas <- function(input_volume, atlas_name, meta_path) {
     input_volume = prep$volume,
     input_lut = shifted_lut_path,
     atlas_name = atlas_name,
-    slabs = jhu_views,
+    views = jhu_views,
     output_dir = "data-raw",
     skip_existing = TRUE,
     cleanup = FALSE,
@@ -284,7 +284,7 @@ jhu_wm <- jhu_wm |>
     scope = "piece",
     exclude = context()
   ) |>
-  atlas_simplify(keep = 0.4, labels = context()) |>
+  atlas_simplify(keep = 0.4, pattern = context()) |>
   atlas_simplify(keep = 0.2, exclude = context()) |>
   atlas_smooth(
     smoothness = 0.8,
@@ -294,7 +294,7 @@ jhu_wm <- jhu_wm |>
   atlas_smooth(
     smoothness = 0.6,
     method = "ksmooth",
-    labels = context()
+    pattern = context()
   ) |>
   # Six slabs of the nine: the smallest set that draws all 48 regions, keeps
   # at least one plane of each, and leaves out `sagittal_mid`.
